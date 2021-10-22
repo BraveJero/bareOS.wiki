@@ -7,5 +7,5 @@ The following work will focus on the construction of an Operative System nucleus
 * [Requirements](https://github.com/BraveJero/bareOS/wiki/Execution)
 * [Limitations](https://github.com/BraveJero/bareOS/wiki/Execution)
 * [Problems found](https://github.com/BraveJero/bareOS/wiki/Execution)
-* [Sources](https://github.com/BraveJero/bareOS/wiki/Execution)
+* [Sources](https://github.com/BraveJero/bareOS/wiki/Sources)
 
