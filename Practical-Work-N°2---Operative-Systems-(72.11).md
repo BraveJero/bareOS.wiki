@@ -7,8 +7,12 @@ The following work will focus on the construction of an Operative System nucleus
 The project can be compiled using the following command:
 
 ```make all```
+
 or
+
 ```make rebuild```
+
+Both of these commands will compile the Memory Manager implementation develop by the group, based on the heap4 implementation of 
 
 ## Execution
 
@@ -35,4 +39,6 @@ For Linux: ```$> ./run.sh```
 
 
 ## Sources
+
+[heap4: ](https://github.com/Infineon/freertos/blob/master/Source/portable/MemMang/heap_4.c)
 
