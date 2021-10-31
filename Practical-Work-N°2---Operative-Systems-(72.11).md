@@ -40,5 +40,5 @@ For Linux: ```$> ./run.sh```
 
 ## Sources
 
-[-heap4](https://github.com/Infineon/freertos/blob/master/Source/portable/MemMang/heap_4.c)
+*[heap4](https://github.com/Infineon/freertos/blob/master/Source/portable/MemMang/heap_4.c)
 
