@@ -12,13 +12,24 @@ The project can be compiled using the following command:
 
 ## Execution
 
+```$> ./run.bat```
+```$> ./run.sh```
+
 ## Decisions made
+
+
 
 ## Requirements
 
+
+
 ## Limitations
 
+
+
 ## Problems found
+
+
 
 ## Sources
 
