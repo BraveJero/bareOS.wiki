@@ -41,4 +41,4 @@ For Linux: ```$> ./run.sh```
 ## Sources
 
 * [Infineon's implementation of heap4](https://github.com/Infineon/freertos/blob/master/Source/portable/MemMang/heap_4.c)
-* [Evan's implementation of Buddy System]
+* [Evan's implementation of Buddy System](https://github.com/evanw/buddy-malloc/blob/master/buddy-malloc.c)
