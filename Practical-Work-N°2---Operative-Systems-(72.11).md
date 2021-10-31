@@ -12,7 +12,7 @@ or
 
 ```make rebuild```
 
-Both of these commands will compile using the Memory Manager implementation develop by the group, based on the heap4 implementation that can be consulted in the Source section of this wiki. There is an alternative to this default Memory Manager, which is the Buddy System, and it can replace the other one by using the same commands mentioned before, and adding the flag ````MM=BUDDY```.
+Both of these commands will compile using the Memory Manager implementation develop by the group, based on the heap4 implementation that can be consulted in the Source section of this wiki. There is an alternative to this default Memory Manager, which is the Buddy System, and it can replace the other one by using the same commands mentioned before, and adding the flag ```MM=BUDDY```.
 
 ## Execution
 
