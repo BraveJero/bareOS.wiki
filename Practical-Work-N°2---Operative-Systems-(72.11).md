@@ -12,9 +12,11 @@ The project can be compiled using the following command:
 
 ## Execution
 
-```$> ./run.bat```
+For executing the project, the user should decide which executable file to run according to the OS of his/her computer:
 
-```$> ./run.sh```
+For Windows: ```$> ./run.bat```
+
+For Linux: ```$> ./run.sh```
 
 ## Decisions made
 
