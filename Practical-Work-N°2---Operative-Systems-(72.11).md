@@ -7,7 +7,7 @@ The following work will focus on the construction of an Operative System nucleus
 The project can be compiled using the following command:
 
 ```make all```
-
+or
 ```make rebuild```
 
 ## Execution
