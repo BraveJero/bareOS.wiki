@@ -36,9 +36,10 @@ For Linux: ```$> ./run.sh```
 
 ## Problems found
 
-
+Regarding the Buddy system, at first we tried to follow Evan´s implementation that uses a circular double linked list, but we found many errors when trying to free allocated memory. We ended up implementing a linear double linked list, trying to follow Brokenthorn's implementation.
 
 ## Sources
 
 * [Infineon's implementation of heap4](https://github.com/Infineon/freertos/blob/master/Source/portable/MemMang/heap_4.c)
 * [Evan's implementation of Buddy System](https://github.com/evanw/buddy-malloc/blob/master/buddy-malloc.c)
+* [Brokenthorn's implementation](http://brokenthorn.com/Resources/OSDev26.html)
