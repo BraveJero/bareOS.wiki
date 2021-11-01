@@ -12,6 +12,8 @@ or
 
 ```make rebuild```
 
+in case the user wants to recompile the project.
+
 Both of these commands will compile using the Memory Manager implementation developed by the group, based on the heap4 implementation that can be consulted in the Source section of this wiki. There is an alternative to this default Memory Manager, which is the Buddy System, and it can replace the other one by using the same commands mentioned before, and adding the flag ```MM=BUDDY```.
 
 ## Execution
@@ -24,7 +26,7 @@ For Linux: ```$> ./run.sh```
 
 ## Decisions made
 
-
+The first decision we made in order to ensure the project's safety was trying to keep the original filesystem structure. This group's Practical Work develped for Computer´s Architecture subject had many linking errors that couldn´t be solved, and as not to repeat such conflict, we decided to touch Makefiles as little as possible. 
 
 ## Requirements
 
