@@ -51,11 +51,12 @@ The **synchronization module** that implemented semaphores was directly related 
 
 **Pipes** were implemented using semaphores to ensure we do not have race conditions, deadlocks or busy waiting when attempting to read from a pipe. 
 
-The structure of the semaphores was thought as a *"cafeteria"* were you could have multiple people in line waiting for their food (readers) and multiple chefs giving food (writers). This way we have 3 semaphores, one to ensure only one person waits for food at one time, one to ensure only one chef is giving food at a given time, and one last one to ensure we do not have busy waiting when someone is waiting for their food.
+The structure for semaphores was thought as a *"cafeteria"* were you could have many people in line waiting for their food (readers) and multiple chefs giving food (writers). This way we have 3 semaphores, one to ensure only one person waits for food at one time, one to ensure only one chef is giving food at a given time, and a last one to ensure we do not have busy waiting when someone is waiting for their food.
 
 It can be mentioned that we decided to read until we found EOF, a newline or the asked characters were reached.
 
 >>> TODO: How we thought mem mgr heap4 and buddy
+Regarding Memory Managers, we developed an API so that both implementations could make use of it, making the switch transparent to the kernel. 
 
 ## Requirements
 
@@ -63,7 +64,7 @@ All mandatory commands are shown in detail and with their description when calli
 
 ## Limitations
 
-There are no limitations regarding the mandatory functionalities. However, there are some things that users may try that are not supported. For example, built-in commands cannot be used on either end of a pipe and the status of background or foreground is ignores in piped commands. If so, the behavior is not determined, and might end in a blocked system. Another limitation is that PIDs are unique even when processes die, so once the testPrs is run once it cannot be run again since it creates approximately 80% of all available processes. Also, the maximum amount of arguments that you could possibly pass to a command is only 10 (and that is counting for the command itself as well). All mechanisms that require memory allocation (such as semaphores, pipes or even the previously mentioned processes) have a finite amount of possible instances, which is determined by a constant.
+There are no limitations regarding the mandatory functionalities. However, there are some things that users may try that are not supported. For example, built-in commands cannot be used on either end of a pipe and the status of background or foreground is ignored in piped commands. If so, the behavior is not determined, and might end in a blocked system. Another limitation is that PIDs are unique even when processes die, so once the testPrs is run once it cannot be run again since it creates approximately 80% of all available processes. Also, the maximum amount of arguments that you could possibly pass to a command is only 10 (and that is counting for the command itself as well). All mechanisms that require memory allocation (such as semaphores, pipes or even the previously mentioned processes) have a finite amount of possible instances, which is determined by a constant.
 
 The tests given by the professors were slightly modified to function with how we thought the processes, this was explained in `Decisions made`.
 
