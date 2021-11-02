@@ -30,7 +30,7 @@ The first decision we made in order to ensure the project's safety was trying to
 
 ## Requirements
 
-
+All mandatory commands are shown in detail and with their description when calling to the help command.
 
 ## Limitations
 
