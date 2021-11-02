@@ -65,6 +65,8 @@ All mandatory commands are shown in detail and with their description when calli
 
 There are no limitations regarding the mandatory functionalities. However, there are some things that users may try that are not supported. For example, built-in commands cannot be used on either end of a pipe and the status of background or foreground is ignored in piped commands. If so, the behavior is not determined, and might end in a blocked system. Another limitation is that PIDs are unique even when processes die, so once the testPrs is run once it cannot be run again since it creates approximately 80% of all available processes. Also, the maximum amount of arguments that you could possibly pass to a command is only 10 (and that is counting for the command itself as well). All mechanisms that require memory allocation (such as semaphores, pipes or even the previously mentioned processes) have a finite amount of possible instances, which is determined by a constant.
 
+It's important though to mention that any command that tries to read from standard input cannot be run as a backgrounder. If the user does so, this will result on a blocked system.
+
 The tests given by the professors were slightly modified to function with how we thought the processes, this was explained in `Decisions made`.
 
 ## Comments:
@@ -91,4 +93,5 @@ To end this report, we attach a picture of ourselves sacrificing beautiful code 
 * [Evan's implementation of Buddy System](https://github.com/evanw/buddy-malloc/blob/master/buddy-malloc.c)
 * [Brokenthorn's implementation of Buddy System](http://brokenthorn.com/Resources/OSDev26.html)
 * [STANDARD C LIBRARY CODE DISK V. 2.0](https://github.com/wuzhouhui/c_standard_lib)
+* [Philosopher´s implementation](https://github.com/pchapin/tutorialpthread/blob/master/philosophers.c)
 > From the standar library we extracted usefull functions such as `strrchr`, `atoi`, `_Stoul` and more.
