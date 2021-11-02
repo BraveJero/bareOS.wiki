@@ -26,7 +26,7 @@ For Linux: ```$> ./run.sh```
 
 ## Decisions made
 
-The first decision we made in order to ensure the project's safety was trying to keep the original filesystem structure. This group's Practical Work develped for Computer´s Architecture subject had many linking errors that couldn´t be solved, and as not to repeat such conflict, we decided to touch Makefiles as little as possible. 
+The first decision we made in order to ensure the project's safety was trying to keep the original file-system structure. This group's Practical Work developed for Computer´s Architecture subject had many linking errors that could not be solved, and as not to repeat such conflict, we decided to modify Makefile's as little as possible. 
 
 ## Requirements
 
@@ -34,7 +34,7 @@ All mandatory commands are shown in detail and with their description when calli
 
 ## Limitations
 
-There are no limitations regarding the mandatory functionalities. However there are some things that users may try that are not supported. For example, built-in commands cannot be used on either end of a pipe. If so, the behavior is not determined, and might end in a blocked system. Another limitation is that PIDs are unique even when processes die, so once the testPrs is run once it cannot be run again since it creates approximately 80% of all available processes.
+There are no limitations regarding the mandatory functionalities. However there are some things that users may try that are not supported. For example, built-in commands cannot be used on either end of a pipe and the status of background or foreground is ignores in piped commands. If so, the behavior is not determined, and might end in a blocked system. Another limitation is that PIDs are unique even when processes die, so once the testPrs is run once it cannot be run again since it creates approximately 80% of all available processes. Also, the maximum amount of arguments that you could possibly pass to a command is only 10 (and that is counting for the command itself as well). All mechanisms that require memory allocation (such as semaphores, pipes or even the previously mentioned processes) have a finite amount of possible instances, which is determined by a constant.
 
 ## Problems found
 
