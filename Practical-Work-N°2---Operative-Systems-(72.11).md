@@ -1,18 +1,25 @@
 ## Introduction
 
-The following work will focus on the construction of an Operative System nucleus and its resource-administration structures. It will be based on the previously developed Final Work for Computer's Architecture subject, adding IPC mechanisms, syncronization, memory management, scheduling and supporting multiple processes. This work was done using collaborative tools such as Visual Studio Live Share and Code With Me, and therefore the amount of commits of each group member does not accurately depict his work on the project. 
+The following work will focus on the construction of an Operative System nucleus and its resource-administration structures. It will be based on the previously developed project from Computer's Architecture. It implements IPC mechanisms, syncronization, memory management, scheduling and supporting multiple processes. This work was done using collaborative tools such as Visual Studio Live Share and Code With Me, and therefore the amount of commits of each group member does not accurately depict his work on the project.
 
-## Compilation
+## Environment setup:
+Install the following packages before building the Toolchain and Kernel:
+```bash
+nasm qemu gcc make
+```
+## Build the Toolchain
 
-The project can be compiled using the following command:
+Execute the following commands on the x64BareBones project directory:
+```bash
+  $> cd Toolchain
+  $> make all
+```
+## Build the Kernel
 
-```make all```
-
-or
-
-```make rebuild```
-
-in case the user wants to recompile the project.
+From the x64BareBones project directory run:
+```bash
+  $> make all
+```
 
 Both of these commands will compile using the Memory Manager implementation developed by the group, based on the heap4 implementation that can be consulted in the Source section of this wiki. There is an alternative to this default Memory Manager, which is the Buddy System, and it can replace the other one by using the same commands mentioned before, and adding the flag ```MM=BUDDY```.
 
@@ -20,21 +27,51 @@ Both of these commands will compile using the Memory Manager implementation deve
 
 For executing the project, the user should decide which executable file to run according to the OS of his/her computer:
 
-For Windows: ```$> ./run.bat```
+#### For Windows: 
+```bash 
+  $> ./run.bat
+```
 
-For Linux: ```$> ./run.sh```
+#### For Linux: 
+```bash
+  $> ./run.sh
+```
 
 ## Decisions made
 
 The first decision we made in order to ensure the project's safety was trying to keep the original file-system structure. This group's Practical Work developed for Computer´s Architecture subject had many linking errors that could not be solved, and as not to repeat such conflict, we decided to modify Makefile's as little as possible. 
 
+It was decided to first work on the mandatory project requirements as naively as possible, and as things progressed we did develop each implementation further. This was due to a direct recommendation from the professors, which later turned out to be really useful.
+
+>>> TODO: How we thought processes
+
+>>> TODO: How we thought Sems
+
+>>> TODO: How we thought pipes
+
+>>> TODO: How we thought mem mgr heap4 and buddy
+
 ## Requirements
 
-All mandatory commands are shown in detail and with their description when calling to the help command.
+All mandatory commands are shown in detail and with their description when calling to the `help` command.
 
 ## Limitations
 
-There are no limitations regarding the mandatory functionalities. However there are some things that users may try that are not supported. For example, built-in commands cannot be used on either end of a pipe and the status of background or foreground is ignores in piped commands. If so, the behavior is not determined, and might end in a blocked system. Another limitation is that PIDs are unique even when processes die, so once the testPrs is run once it cannot be run again since it creates approximately 80% of all available processes. Also, the maximum amount of arguments that you could possibly pass to a command is only 10 (and that is counting for the command itself as well). All mechanisms that require memory allocation (such as semaphores, pipes or even the previously mentioned processes) have a finite amount of possible instances, which is determined by a constant.
+There are no limitations regarding the mandatory functionalities. However, there are some things that users may try that are not supported. For example, built-in commands cannot be used on either end of a pipe and the status of background or foreground is ignores in piped commands. If so, the behavior is not determined, and might end in a blocked system. Another limitation is that PIDs are unique even when processes die, so once the testPrs is run once it cannot be run again since it creates approximately 80% of all available processes. Also, the maximum amount of arguments that you could possibly pass to a command is only 10 (and that is counting for the command itself as well). All mechanisms that require memory allocation (such as semaphores, pipes or even the previously mentioned processes) have a finite amount of possible instances, which is determined by a constant.
+
+The tests given by the professors were slightly modified to function with how we thought the processes, this was explained in `Decisions made`.
+
+>>> TODO: Add more limitations
+
+## Comments:
+
+The analysis with PVS_Studio and cpp-check does not report meaningful errors, and it can be tested by running:
+```bash
+  $> make pvs-studio-test
+  $> make cpp-check-test
+```
+
+The warnings that these tests do show and the ones shown at compilation, are located at the projects `/Bootloader` or refer to `const` discards that are necessary.
 
 ## Problems found
 
@@ -49,3 +86,5 @@ To end this report, we attach a picture of ourselves sacrificing beautiful code 
 * [Infineon's implementation of heap4](https://github.com/Infineon/freertos/blob/master/Source/portable/MemMang/heap_4.c)
 * [Evan's implementation of Buddy System](https://github.com/evanw/buddy-malloc/blob/master/buddy-malloc.c)
 * [Brokenthorn's implementation of Buddy System](http://brokenthorn.com/Resources/OSDev26.html)
+* [STANDARD C LIBRARY CODE DISK V. 2.0](https://github.com/wuzhouhui/c_standard_lib)
+> From the standar library we extracted usefull functions such as `strrchr`, `atoi`, `_Stoul` and more.
