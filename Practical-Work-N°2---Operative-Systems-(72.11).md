@@ -55,7 +55,7 @@ The structure for semaphores was thought as a *"cafeteria"* were you could have 
 
 It can be mentioned that we decided to read until we found EOF, a newline or the asked characters were reached.
 
-Regarding Memory Managers, we developed an API so that both implementations could make use of it, making the switch transparent to the kernel. 
+Regarding Memory Managers, we developed an API so that both implementations could make use of it, making the switch transparent to the kernel. Heap4 implementation was based on Infineon's implementation and Buddy system was based on Brokenthorn's implementation (both sites can be consulted in the Sources section).
 
 ## Requirements
 
