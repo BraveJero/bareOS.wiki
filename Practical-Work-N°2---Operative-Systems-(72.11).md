@@ -55,7 +55,6 @@ The structure for semaphores was thought as a *"cafeteria"* were you could have 
 
 It can be mentioned that we decided to read until we found EOF, a newline or the asked characters were reached.
 
->>> TODO: How we thought mem mgr heap4 and buddy
 Regarding Memory Managers, we developed an API so that both implementations could make use of it, making the switch transparent to the kernel. 
 
 ## Requirements
