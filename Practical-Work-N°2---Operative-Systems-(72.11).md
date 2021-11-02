@@ -45,9 +45,15 @@ It was decided to first work on the mandatory project requirements as naively as
 
 >>> TODO: How we thought processes
 
->>> TODO: How we thought Sems
+The **synchronization module** that implemented semaphores was directly related with how we developed the processes, each semaphore stores the pid's of each waiting process in a Queue and unblocks processes with FIFO.
+> The Sync module implements acquire and release to avoid race conditions.
 
->>> TODO: How we thought pipes
+
+**Pipes** were implemented using semaphores to ensure we do not have race conditions, deadlocks or busy waiting when attempting to read from a pipe. 
+
+The structure of the semaphores was thought as a *"cafeteria"* were you could have multiple people in line waiting for their food (readers) and multiple chefs giving food (writers). This way we have 3 semaphores, one to ensure only one person waits for food at one time, one to ensure only one chef is giving food at a given time, and one last one to ensure we do not have busy waiting when someone is waiting for their food.
+
+It can be mentioned that we decided to read until we found EOF, a newline or the asked characters were reached.
 
 >>> TODO: How we thought mem mgr heap4 and buddy
 
