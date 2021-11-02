@@ -34,7 +34,7 @@ All mandatory commands are shown in detail and with their description when calli
 
 ## Limitations
 
-
+There are no limitations regarding the mandatory functionalities. However there are some things that users may try that are not supported. For example, built-in commands cannot be used on either end of a pipe. If so, the behavior is not determined, and might end in a blocked system. Another limitation is that PIDs are unique even when processes die, so once the testPrs is run once it cannot be run again since it creates approximately 80% of all available processes.
 
 ## Problems found
 
