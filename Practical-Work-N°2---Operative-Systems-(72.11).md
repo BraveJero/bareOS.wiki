@@ -40,6 +40,8 @@ There are no limitations regarding the mandatory functionalities. However there 
 
 Regarding the Buddy system, at first we tried to follow Evan´s implementation that uses a circular double linked list, but we found many errors when trying to free allocated memory. We ended up implementing a linear double linked list, trying to follow Brokenthorn's implementation.
 
+![Code Structure](https://images-cdn.9gag.com/photo/aO3WnWr_700b.jpg)
+
 ## Sources
 
 * [Infineon's implementation of heap4](https://github.com/Infineon/freertos/blob/master/Source/portable/MemMang/heap_4.c)
