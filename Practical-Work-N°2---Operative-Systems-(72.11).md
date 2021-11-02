@@ -44,4 +44,4 @@ Regarding the Buddy system, at first we tried to follow Evan´s implementation t
 
 * [Infineon's implementation of heap4](https://github.com/Infineon/freertos/blob/master/Source/portable/MemMang/heap_4.c)
 * [Evan's implementation of Buddy System](https://github.com/evanw/buddy-malloc/blob/master/buddy-malloc.c)
-* [Brokenthorn's implementation](http://brokenthorn.com/Resources/OSDev26.html)
+* [Brokenthorn's implementation of Buddy System](http://brokenthorn.com/Resources/OSDev26.html)
