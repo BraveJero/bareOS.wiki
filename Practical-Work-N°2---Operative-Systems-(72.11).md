@@ -43,7 +43,7 @@ The first decision we made in order to ensure the project's safety was trying to
 
 It was decided to first work on the mandatory project requirements as naively as possible, and as things progressed we did develop each implementation further. This was due to a direct recommendation from the professors, which later turned out to be really useful.
 
->>> TODO: How we thought processes
+>>> TODO: How we thought processes and the scheduler
 
 The **synchronization module** that implemented semaphores was directly related with how we developed the processes, each semaphore stores the pid's of each waiting process in a Queue and unblocks processes with FIFO.
 > The Sync module implements acquire and release to avoid race conditions.
@@ -66,8 +66,6 @@ All mandatory commands are shown in detail and with their description when calli
 There are no limitations regarding the mandatory functionalities. However, there are some things that users may try that are not supported. For example, built-in commands cannot be used on either end of a pipe and the status of background or foreground is ignored in piped commands. If so, the behavior is not determined, and might end in a blocked system. Another limitation is that PIDs are unique even when processes die, so once the testPrs is run once it cannot be run again since it creates approximately 80% of all available processes. Also, the maximum amount of arguments that you could possibly pass to a command is only 10 (and that is counting for the command itself as well). All mechanisms that require memory allocation (such as semaphores, pipes or even the previously mentioned processes) have a finite amount of possible instances, which is determined by a constant.
 
 The tests given by the professors were slightly modified to function with how we thought the processes, this was explained in `Decisions made`.
-
->>> TODO: Add more limitations
 
 ## Comments:
 
