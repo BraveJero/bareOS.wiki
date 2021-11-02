@@ -11,14 +11,14 @@ nasm qemu gcc make
 
 Execute the following commands on the x64BareBones project directory:
 ```bash
-  $> cd Toolchain
-  $> make all
+  $ cd Toolchain
+  $ make all
 ```
 ## Build the Kernel
 
 From the x64BareBones project directory run:
 ```bash
-  $> make all
+  $ make all
 ```
 
 Both of these commands will compile using the Memory Manager implementation developed by the group, based on the heap4 implementation that can be consulted in the Source section of this wiki. There is an alternative to this default Memory Manager, which is the Buddy System, and it can replace the other one by using the same commands mentioned before, and adding the flag ```MM=BUDDY```.
@@ -29,12 +29,12 @@ For executing the project, the user should decide which executable file to run a
 
 #### For Windows: 
 ```bash 
-  $> ./run.bat
+  $ ./run.bat
 ```
 
 #### For Linux: 
 ```bash
-  $> ./run.sh
+  $ ./run.sh
 ```
 
 ## Decisions made
@@ -73,8 +73,8 @@ The tests given by the professors were slightly modified to function with how we
 
 The analysis with PVS_Studio and cpp-check does not report meaningful errors, and it can be tested by running:
 ```bash
-  $> make pvs-studio-test
-  $> make cpp-check-test
+  $ make pvs-studio-test
+  $ make cpp-check-test
 ```
 
 The warnings that these tests do show and the ones shown at compilation, are located at the projects `/Bootloader` or refer to `const` discards that are necessary.
