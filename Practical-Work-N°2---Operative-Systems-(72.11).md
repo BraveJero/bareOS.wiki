@@ -77,6 +77,8 @@ There are no limitations regarding the mandatory functionalities. However, there
 
 It's important to mention that any command that tries to read from standard input cannot be run as a backgrounder. If the user does so, this will result on a blocked system.
 
+To end this section, we would like to mention that piped command cannot be together with processes that do not end, since the shell waits for the process on the right to end before moving on. This implies that if a piped process does not end on its own (such as loop), it cannot be killed since the shell is blocked.
+
 The tests given by the professors were slightly modified to function with how we implemented processes. This was explained in `Decisions made`.
 
 ## Comments:
