@@ -79,7 +79,7 @@ The analysis with PVS_Studio and cpp-check does not report meaningful errors, an
   $ make cpp-check-test
 ```
 
-The warnings that these tests do show and the ones shown at compilation, are located at the projects `/Bootloader` or refer to `const` discards that are necessary.
+The warnings that these tests do show and the ones shown at compilation, are located at the projects `/Bootloader`, can be ignored because the warning would only be avoided to not get the warning (they present no real threat) or refer to `const` discards that are necessary.
 
 > All the code was formatted with clang-formatter.
 
