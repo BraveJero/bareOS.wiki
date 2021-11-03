@@ -21,6 +21,14 @@ From the x64BareBones project directory run:
   $ make all
 ```
 
+or
+
+```bash
+  $ make rebuild
+```
+
+in order to clean and build once again the project.
+
 Both of these commands will compile using the Memory Manager implementation developed by the group, based on the heap4 implementation that can be consulted in the Source section of this wiki. There is an alternative to this default Memory Manager, which is the Buddy System, and it can replace the other one by using the same commands mentioned before, and adding the flag ```MM=BUDDY```.
 
 ## Execution
@@ -39,19 +47,19 @@ For executing the project, the user should decide which executable file to run a
 
 ## Decisions made
 
-The first decision we made in order to ensure the project's safety was trying to keep the original file-system structure. This group's Practical Work developed for Computer´s Architecture subject had many linking errors that could not be solved, and as not to repeat such conflict, we decided to modify Makefile's as little as possible. 
+The first decision we made in order to ensure the project's safety was trying to keep the original file-system structure. This group's Practical Work developed for Computer´s Architecture subject had many linking errors that could not be solved, and as not to repeat such conflict, we decided to modify Makefiles as little as possible. 
 
 It was decided to first work on the mandatory project requirements as naively as possible, and as things progressed we did develop each implementation further. This was due to a direct recommendation from the professors, which later turned out to be really useful.
 
 The scheduler is designed to mimic a circular list using only a regular queue. This was implemented this way because a normal queue was easier to implement and test and regular queues were required in other sections of the kernel. In our scheduler, priority is represented by how many times a process runs before the scheduler moves on to the next one, and it is determined by a number between 0 and 9: if a process has priority 0, it is run only once in each round. If a process has priority 9, it is run 10 times in each round. 
 
-The **synchronization module** that implemented semaphores was directly related with how we developed the processes, each semaphore stores the pid's of each waiting process in a Queue and unblocks processes with FIFO.
+The **synchronization module** that implements semaphores was deeply related with how we developed the processes. Each semaphore stores the PIDs of each waiting process in a Queue and unblocks processes with FIFO.
 > The Sync module implements acquire and release to avoid race conditions.
 
 
 **Pipes** were implemented using semaphores to ensure we do not have race conditions, deadlocks or busy waiting when attempting to read from a pipe. 
 
-The structure for semaphores was thought as a *"cafeteria"* were you could have many people in line waiting for their food (readers) and multiple chefs giving food (writers). This way we have 3 semaphores, one to ensure only one person waits for food at one time, one to ensure only one chef is giving food at a given time, and a last one to ensure we do not have busy waiting when someone is waiting for their food.
+The structure for semaphores was thought as a *"cafeteria"* were there could be many people in line waiting for their food (readers) and multiple chefs serving dishes (writers). This way we have 3 semaphores, one to ensure only one person waits for food at one time, another one to ensure only one chef is serving dishes at a given time, and a last one to ensure we do not have busy waiting when someone is waiting for their food.
 
 It can be mentioned that we decided to read until we found EOF, a newline or the asked characters were reached.
 
@@ -65,11 +73,11 @@ All mandatory commands are shown in detail and with their description when calli
 
 ## Limitations
 
-There are no limitations regarding the mandatory functionalities. However, there are some things that users may try that are not supported. For example, built-in commands cannot be used on either end of a pipe and the status of background or foreground is ignored in piped commands. If so, the behavior is not determined, and might end in a blocked system. Another limitation is that PIDs are unique even when processes die, so once the testPrs is run once it cannot be run again since it creates approximately 80% of all available processes. Also, the maximum amount of arguments that you could possibly pass to a command is only 10 (and that is counting for the command itself as well). All mechanisms that require memory allocation (such as semaphores, pipes or even the previously mentioned processes) have a finite amount of possible instances, which is determined by a constant.
+There are no limitations regarding the mandatory functionalities. However, there are some things that users may try that are not supported. For example, built-in commands cannot be used on either end of a pipe and the status of background or foreground is ignored in piped commands. If so, the behavior is not determined, and might end in a blocked system. Another limitation is that PIDs are unique even when processes die, so once the testPrs is run once it cannot be run again since it creates approximately 80% of all available processes. Also, the maximum amount of arguments that you could possibly pass to a command is only 10 (that is counting for the command itself as well). All mechanisms that require memory allocation (such as semaphores, pipes or even the previously mentioned processes) have a finite amount of possible instances, which is determined by a constant.
 
-It's important though to mention that any command that tries to read from standard input cannot be run as a backgrounder. If the user does so, this will result on a blocked system.
+It's important to mention that any command that tries to read from standard input cannot be run as a backgrounder. If the user does so, this will result on a blocked system.
 
-The tests given by the professors were slightly modified to function with how we thought the processes, this was explained in `Decisions made`.
+The tests given by the professors were slightly modified to function with how we implemented processes. This was explained in `Decisions made`.
 
 ## Comments:
 
@@ -79,7 +87,7 @@ The analysis with PVS_Studio and cpp-check does not report meaningful errors, an
   $ make cpp-check-test
 ```
 
-The warnings that these tests do show and the ones shown at compilation, are located at the projects `/Bootloader`, can be ignored because the warning would only be avoided to not get the warning (they present no real threat) or refer to `const` discards that are necessary.
+The warnings that these tests do show and the ones shown in compilation are located at the projects `/Bootloader`. They can be ignored because they represent no real threat or refer to `const` discards that are necessary.
 
 > All the code was formatted with clang-formatter.
 
