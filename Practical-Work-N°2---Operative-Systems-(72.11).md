@@ -98,4 +98,4 @@ To end this report, we attach a picture of ourselves sacrificing beautiful code 
 * [Brokenthorn's implementation of Buddy System](http://brokenthorn.com/Resources/OSDev26.html)
 * [STANDARD C LIBRARY CODE DISK V. 2.0](https://github.com/wuzhouhui/c_standard_lib)
 * [Philosopher´s implementation](https://github.com/pchapin/tutorialpthread/blob/master/philosophers.c)
-> From the standar library we extracted usefull functions such as `strrchr`, `atoi`, `_Stoul` and more.
+> From the standard library we extracted useful functions such as `strrchr`, `atoi`, `_Stoul` and more.
