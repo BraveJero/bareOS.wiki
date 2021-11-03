@@ -79,6 +79,8 @@ The analysis with PVS_Studio and cpp-check does not report meaningful errors, an
 
 The warnings that these tests do show and the ones shown at compilation, are located at the projects `/Bootloader` or refer to `const` discards that are necessary.
 
+> All the code was formatted with clang-formatter.
+
 ## Problems found
 
 Regarding the Buddy system, at first we tried to follow Evan´s implementation that uses a circular double linked list, but we found many errors when trying to free allocated memory. We ended up implementing a linear double linked list, trying to follow Brokenthorn's implementation.
