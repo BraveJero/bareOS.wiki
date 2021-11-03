@@ -43,7 +43,7 @@ The first decision we made in order to ensure the project's safety was trying to
 
 It was decided to first work on the mandatory project requirements as naively as possible, and as things progressed we did develop each implementation further. This was due to a direct recommendation from the professors, which later turned out to be really useful.
 
->>> TODO: How we thought processes and the scheduler
+The scheduler is designed to mimic a circular list using only a regular queue. This was implemented this way because a normal queue was easier to implement and test and regular queues were required in other sections of the kernel. In our scheduler, priority is represented by how many times a process runs before the scheduler moves on to the next one, and it is determined by a number between 0 and 9: if a process has priority 0, it is run only once in each round. If a process has priority 9, it is run 10 times in each round. 
 
 The **synchronization module** that implemented semaphores was directly related with how we developed the processes, each semaphore stores the pid's of each waiting process in a Queue and unblocks processes with FIFO.
 > The Sync module implements acquire and release to avoid race conditions.
