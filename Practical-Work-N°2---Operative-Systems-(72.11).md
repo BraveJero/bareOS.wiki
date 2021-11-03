@@ -85,7 +85,7 @@ The warnings that these tests do show and the ones shown at compilation, are loc
 
 ## Problems found
 
-Regarding the Buddy system, at first we tried to follow Evan´s implementation that uses a circular double linked list, but we found many errors when trying to free allocated memory. We ended up implementing a linear double linked list, trying to follow Brokenthorn's implementation.
+Regarding the Buddy system, at first we tried to follow Evan´s implementation that uses a circular double linked list, but we found many errors when trying to free allocated memory. We ended up implementing a linear double linked list, following Brokenthorn's implementation.
 
 To end this report, we attach a picture of ourselves sacrificing beautiful code structure to meet a deadline (and not quite even).
 
