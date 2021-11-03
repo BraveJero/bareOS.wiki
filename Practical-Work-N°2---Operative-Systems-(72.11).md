@@ -55,6 +55,8 @@ The structure for semaphores was thought as a *"cafeteria"* were you could have 
 
 It can be mentioned that we decided to read until we found EOF, a newline or the asked characters were reached.
 
+> Pipes have a length of 2^16 bytes and implement a circular buffer with read and write pointers of uint16_t to simplify the implementation. The size can be modified to either be 2^8, 2^32 or 2^64 bytes long.
+
 Regarding Memory Managers, we developed an API so that both implementations could make use of it, making the switch transparent to the kernel. Heap4 implementation was based on Infineon's implementation and Buddy system was based on Brokenthorn's implementation (both sites can be consulted in the Sources section).
 
 ## Requirements
